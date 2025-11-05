@@ -26,4 +26,8 @@ public class Rover {
         return movements;
     }
 
+    public void turnLeft() {}
+
+    public void turnRight() {}
+
 }
