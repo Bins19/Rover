@@ -4,8 +4,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import java.util.ArrayDeque;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class RoverTest {
@@ -13,7 +11,7 @@ class RoverTest {
     @ParameterizedTest
     @CsvSource({"EAST,NORTH", "NORTH,WEST", "WEST,SOUTH", "SOUTH,EAST"})
     void turnLeft(Direction initialDirection, Direction expectedDirection) {
-        Rover rover = new Rover(new Position(0, 0), initialDirection, new ArrayDeque<>());
+        Rover rover = new Rover(new Position(0, 0), initialDirection);
 
         rover.turnLeft();
         assertEquals(expectedDirection, rover.getDirection());
@@ -22,7 +20,7 @@ class RoverTest {
     @ParameterizedTest
     @CsvSource({"SOUTH,WEST", "WEST,NORTH", "NORTH,EAST", "EAST,SOUTH"})
     void turnRight(Direction initialDirection, Direction expectedDirection) {
-        Rover rover = new Rover(new Position(0, 0), initialDirection, new ArrayDeque<>());
+        Rover rover = new Rover(new Position(0, 0), initialDirection);
 
         rover.turnRight();
         assertEquals(expectedDirection, rover.getDirection());
@@ -31,7 +29,7 @@ class RoverTest {
     @Test
     void moveForward_shouldNotMoveOutsidePlateau() {
         Plateau plateau = new Plateau(5, 5);
-        Rover rover = new Rover(new Position(1, 0), Direction.NORTH, new ArrayDeque<>());
+        Rover rover = new Rover(new Position(1, 0), Direction.NORTH);
 
         rover.moveForward(plateau);
 
@@ -42,7 +40,7 @@ class RoverTest {
     @CsvSource({"1,1,NORTH,1,0", "1,0,EAST,2,0", "2,0,SOUTH,2,1", "2,1,WEST,1,1"})
     void moveForward_shouldUpdatePosition(int initialX, int initialY, Direction direction, int expectedX, int expectedY) {
         Plateau plateau = new Plateau(5, 5);
-        Rover rover = new Rover(new Position(initialX, initialY), direction, new ArrayDeque<>());
+        Rover rover = new Rover(new Position(initialX, initialY), direction);
 
         rover.moveForward(plateau);
         assertEquals(new Position(expectedX, expectedY), rover.getPosition());
