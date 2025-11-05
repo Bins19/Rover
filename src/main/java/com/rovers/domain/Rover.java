@@ -44,4 +44,6 @@ public class Rover {
         };
     }
 
+    public void moveForward(Plateau plateau) {}
+
 }
