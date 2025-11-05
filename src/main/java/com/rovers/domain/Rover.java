@@ -26,8 +26,22 @@ public class Rover {
         return movements;
     }
 
-    public void turnLeft() {}
+    public void turnLeft() {
+        this.direction = switch (direction) {
+            case NORTH -> Direction.WEST;
+            case SOUTH -> Direction.EAST;
+            case EAST -> Direction.NORTH;
+            case WEST -> Direction.SOUTH;
+        };
+    }
 
-    public void turnRight() {}
+    public void turnRight() {
+        this.direction = switch (direction) {
+            case NORTH -> Direction.EAST;
+            case SOUTH -> Direction.WEST;
+            case EAST -> Direction.SOUTH;
+            case WEST -> Direction.NORTH;
+        };
+    }
 
 }
