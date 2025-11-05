@@ -44,6 +44,18 @@ public class Rover {
         };
     }
 
-    public void moveForward(Plateau plateau) {}
+    public void moveForward(Plateau plateau) {
+        Position nextPosition = switch (direction) {
+            case NORTH -> new Position(position.x(), position.y() - 1);
+            case SOUTH -> new Position(position.x(), position.y() + 1);
+            case EAST -> new Position(position.x() + 1, position.y());
+            case WEST -> new Position(position.x() - 1, position.y());
+        };
+
+        if (nextPosition.x() >= 0 && nextPosition.x() < plateau.width()
+                && nextPosition.y() >= 0 && nextPosition.y() < plateau.height()) {
+            this.position = nextPosition;
+        }
+    }
 
 }
