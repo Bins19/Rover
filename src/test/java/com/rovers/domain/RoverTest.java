@@ -1,6 +1,7 @@
 package com.rovers.domain;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.ArrayDeque;
 
@@ -8,38 +9,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class RoverTest {
 
-    @Test
-    void turnLeft() {
-        Rover rover = new Rover(new Position(0, 0), Direction.EAST, new ArrayDeque<>());
+    @ParameterizedTest
+    @CsvSource({"EAST,NORTH", "NORTH,WEST", "WEST,SOUTH", "SOUTH,EAST"})
+    void turnLeft(Direction initialDirection, Direction expectedDirection) {
+        Rover rover = new Rover(new Position(0, 0), initialDirection, new ArrayDeque<>());
 
         rover.turnLeft();
-        assertEquals(Direction.NORTH, rover.getDirection());
-
-        rover.turnLeft();
-        assertEquals(Direction.WEST, rover.getDirection());
-
-        rover.turnLeft();
-        assertEquals(Direction.SOUTH, rover.getDirection());
-
-        rover.turnLeft();
-        assertEquals(Direction.EAST, rover.getDirection());
+        assertEquals(expectedDirection, rover.getDirection());
     }
 
-    @Test
-    void turnRight() {
-        Rover rover = new Rover(new Position(0, 0), Direction.SOUTH, new ArrayDeque<>());
+    @ParameterizedTest
+    @CsvSource({"SOUTH,WEST", "WEST,NORTH", "NORTH,EAST", "EAST,SOUTH"})
+    void turnRight(Direction initialDirection, Direction expectedDirection) {
+        Rover rover = new Rover(new Position(0, 0), initialDirection, new ArrayDeque<>());
 
         rover.turnRight();
-        assertEquals(Direction.WEST, rover.getDirection());
-
-        rover.turnRight();
-        assertEquals(Direction.NORTH, rover.getDirection());
-
-        rover.turnRight();
-        assertEquals(Direction.EAST, rover.getDirection());
-
-        rover.turnRight();
-        assertEquals(Direction.SOUTH, rover.getDirection());
+        assertEquals(expectedDirection, rover.getDirection());
     }
 
 }
