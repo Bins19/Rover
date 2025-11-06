@@ -12,14 +12,7 @@ public class InputParser {
     public static final String ROVER_PARSING_ERROR_MESSAGE = "Invalid input. The input for a rover should be: {x} {y} {direction}";
 
     public Plateau parsePlateau(String line) {
-        if (line == null || line.isBlank()) {
-            throw new IllegalArgumentException(PLATEAU_PARSING_ERROR_MESSAGE);
-        }
-
-        String[] parts = line.trim().split("\\s+");
-        if (parts.length != 2) {
-            throw new IllegalArgumentException(PLATEAU_PARSING_ERROR_MESSAGE);
-        }
+        String[] parts = this.verifyLine(line, 2, PLATEAU_PARSING_ERROR_MESSAGE);
 
         try {
             int width = Integer.parseInt(parts[0]);
@@ -31,14 +24,7 @@ public class InputParser {
     }
 
     public Rover parseRover(String line) {
-        if (line == null || line.isBlank()) {
-            throw new IllegalArgumentException(ROVER_PARSING_ERROR_MESSAGE);
-        }
-
-        String[] parts = line.trim().split("\\s+");
-        if (parts.length != 3) {
-            throw new IllegalArgumentException(ROVER_PARSING_ERROR_MESSAGE);
-        }
+        String[] parts = this.verifyLine(line, 3, ROVER_PARSING_ERROR_MESSAGE);
 
         try {
             int x = Integer.parseInt(parts[0]);
@@ -48,6 +34,19 @@ public class InputParser {
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(ROVER_PARSING_ERROR_MESSAGE, e);
         }
+    }
+
+    private String[] verifyLine(String line, int expectedSize, String errorMessage) {
+        if (line == null || line.isBlank()) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+
+        String[] parts = line.trim().split("\\s+");
+        if (parts.length != expectedSize) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+
+        return parts;
     }
 
 }
