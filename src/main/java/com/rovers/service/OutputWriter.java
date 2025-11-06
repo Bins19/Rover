@@ -15,7 +15,7 @@ public class OutputWriter {
                 .map(rover ->
                     rover.getPosition().x() + " " +
                     rover.getPosition().y() + " " +
-                    rover.getDirection().name().charAt(0))
+                    rover.getDirection())
                 .toList();
     }
 
