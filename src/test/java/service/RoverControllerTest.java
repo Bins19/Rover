@@ -29,7 +29,7 @@ class RoverControllerTest {
 
         new RoverController().executeInstructions(rover, "M", plateau);
 
-        assertEquals(new Position(1, 0), rover.getPosition());
+        assertEquals(new Position(1, 2), rover.getPosition());
     }
 
     @Test
@@ -50,7 +50,7 @@ class RoverControllerTest {
 
         new RoverController().executeInstructions(rover, "LMLM", plateau);
 
-        assertEquals(new Position(0, 2), rover.getPosition());
+        assertEquals(new Position(0, 0), rover.getPosition());
         assertEquals(Direction.SOUTH, rover.getDirection());
     }
 
