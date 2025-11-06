@@ -9,12 +9,12 @@ public class InputParser {
 
     public Plateau parsePlateau(String line) {
         if (line == null || line.isBlank()) {
-            throw new IllegalArgumentException("Invalid input. The input for a plateau should be: {width} {height}");
+            throw new IllegalArgumentException("Invalid input. The input for a plateau should be: {maxX} {maxY}");
         }
 
         String[] parts = line.trim().split("\\s+");
         if (parts.length != 2) {
-            throw new IllegalArgumentException("Invalid input. The input for a plateau should be: {width} {height}");
+            throw new IllegalArgumentException("Invalid input. The input for a plateau should be: {maxX} {maxY}");
         }
 
         try {
@@ -22,7 +22,7 @@ public class InputParser {
             int height = Integer.parseInt(parts[1]);
             return new Plateau(width, height);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Invalid input. The input for a plateau should be: {width} {height}", e);
+            throw new IllegalArgumentException("Invalid input. The input for a plateau should be: {maxX} {maxY}", e);
         }
     }
 

@@ -44,8 +44,8 @@ public class Rover {
             case WEST -> new Position(position.x() - 1, position.y());
         };
 
-        if (nextPosition.x() >= 0 && nextPosition.x() <= plateau.width()
-                && nextPosition.y() >= 0 && nextPosition.y() <= plateau.height()) {
+        if (nextPosition.x() >= 0 && nextPosition.x() <= plateau.maxX()
+                && nextPosition.y() >= 0 && nextPosition.y() <= plateau.maxY()) {
             this.position = nextPosition;
         }
     }

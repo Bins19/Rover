@@ -19,8 +19,8 @@ class InputParserTest {
         Plateau plateau = new InputParser().parsePlateau(line);
 
         assertNotNull(plateau);
-        assertEquals(5, plateau.width());
-        assertEquals(5, plateau.height());
+        assertEquals(5, plateau.maxX());
+        assertEquals(5, plateau.maxY());
     }
 
     @ParameterizedTest
@@ -28,7 +28,7 @@ class InputParserTest {
     void parseLine_shouldThrowException(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> new InputParser().parsePlateau(line));
-        assertEquals("Invalid input. The input for a plateau should be: {width} {height}",
+        assertEquals("Invalid input. The input for a plateau should be: {maxX} {maxY}",
                 exception.getMessage());
     }
 
