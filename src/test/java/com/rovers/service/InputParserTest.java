@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import static com.rovers.service.InputParser.PLATEAU_PARSING_ERROR_MESSAGE;
+import static com.rovers.service.InputParser.ROVER_PARSING_ERROR_MESSAGE;
 import static org.junit.jupiter.api.Assertions.*;
 
 class InputParserTest {
@@ -28,8 +30,7 @@ class InputParserTest {
     void parseLine_shouldThrowException(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> new InputParser().parsePlateau(line));
-        assertEquals("Invalid input. The input for a plateau should be: {maxX} {maxY}",
-                exception.getMessage());
+        assertEquals(PLATEAU_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
     @Test
@@ -48,8 +49,7 @@ class InputParserTest {
     void parseRover_shouldThrowException(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> new InputParser().parseRover(line));
-        assertEquals("Invalid input. The input for a rover should be: {x} {y} {direction}",
-                exception.getMessage());
+        assertEquals(ROVER_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
 }
