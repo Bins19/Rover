@@ -1,6 +1,9 @@
 package com.rovers.service;
 
+import com.rovers.domain.Direction;
 import com.rovers.domain.Plateau;
+import com.rovers.domain.Position;
+import com.rovers.domain.Rover;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -26,6 +29,26 @@ class InputParserTest {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> new InputParser().parsePlateau(line));
         assertEquals("Invalid input. The input for a plateau should be: {width} {height}",
+                exception.getMessage());
+    }
+
+    @Test
+    void parseRover() {
+        String line = "3 3 E";
+
+        Rover rover = new InputParser().parseRover(line);
+
+        assertNotNull(rover);
+        assertEquals(new Position(3, 3), rover.getPosition());
+        assertEquals(Direction.EAST, rover.getDirection());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "3 3 X", "invalid line"})
+    void parseRover_shouldThrowException(String line) {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> new InputParser().parseRover(line));
+        assertEquals("Invalid input. The input for a rover should be: {x} {y} {direction}",
                 exception.getMessage());
     }
 

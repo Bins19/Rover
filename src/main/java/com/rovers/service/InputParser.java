@@ -1,6 +1,7 @@
 package com.rovers.service;
 
 import com.rovers.domain.Plateau;
+import com.rovers.domain.Rover;
 
 public class InputParser {
 
@@ -21,6 +22,10 @@ public class InputParser {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Invalid input. The input for a plateau should be: {width} {height}", e);
         }
+    }
+
+    public Rover parseRover(String line) {
+        return null;
     }
 
 }
