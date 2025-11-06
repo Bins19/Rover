@@ -1,10 +1,9 @@
-package service;
+package com.rovers.service;
 
 import com.rovers.domain.Direction;
 import com.rovers.domain.Plateau;
 import com.rovers.domain.Position;
 import com.rovers.domain.Rover;
-import com.rovers.service.RoverController;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

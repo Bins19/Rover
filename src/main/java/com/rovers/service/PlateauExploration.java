@@ -28,11 +28,11 @@ public class PlateauExploration {
             throw new IllegalArgumentException(INVALID_INPUT);
         }
 
-        Plateau plateau = inputParser.parsePlateau(lines.getFirst());
+        Plateau plateau = inputParser.parsePlateau(lines.getFirst(), 1);
 
         List<Rover> rovers = new ArrayList<>();
         for(int i=1; i<lines.size(); i+=2) {
-            Rover rover = inputParser.parseRover(lines.get(i));
+            Rover rover = inputParser.parseRover(lines.get(i), i + 1);
             String instructions = lines.get(i + 1);
             roverController.executeInstructions(rover, instructions, plateau);
             rovers.add(rover);

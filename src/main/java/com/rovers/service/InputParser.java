@@ -7,24 +7,28 @@ import com.rovers.domain.Rover;
 
 public class InputParser {
 
-    public static final String PLATEAU_PARSING_ERROR_MESSAGE = "Invalid input. The input for a plateau should be: {maxX} {maxY}";
+    public static final String PLATEAU_PARSING_ERROR_MESSAGE =
+            "Line %d is invalid. The input for a plateau should be: {maxX} {maxY}";
 
-    public static final String ROVER_PARSING_ERROR_MESSAGE = "Invalid input. The input for a rover should be: {x} {y} {direction}";
+    public static final String ROVER_PARSING_ERROR_MESSAGE =
+            "Line %d is invalid. The input for a rover should be: {x} {y} {direction}";
 
-    public Plateau parsePlateau(String line) {
-        String[] parts = this.verifyLine(line, 2, PLATEAU_PARSING_ERROR_MESSAGE);
+    public Plateau parsePlateau(String line, int lineNumber) {
+        String errorMessage = String.format(PLATEAU_PARSING_ERROR_MESSAGE, lineNumber);
+        String[] parts = this.verifyLine(line, 2, errorMessage);
 
         try {
             int width = Integer.parseInt(parts[0]);
             int height = Integer.parseInt(parts[1]);
             return new Plateau(width, height);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(PLATEAU_PARSING_ERROR_MESSAGE, e);
+            throw new IllegalArgumentException(errorMessage, e);
         }
     }
 
-    public Rover parseRover(String line) {
-        String[] parts = this.verifyLine(line, 3, ROVER_PARSING_ERROR_MESSAGE);
+    public Rover parseRover(String line, int lineNumber) {
+        String errorMessage = String.format(ROVER_PARSING_ERROR_MESSAGE, lineNumber);
+        String[] parts = this.verifyLine(line, 3, errorMessage);
 
         try {
             int x = Integer.parseInt(parts[0]);
@@ -32,7 +36,7 @@ public class InputParser {
             Direction direction = Direction.getDirection(parts[2]);
             return new Rover(new Position(x, y), direction);
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException(ROVER_PARSING_ERROR_MESSAGE, e);
+            throw new IllegalArgumentException(errorMessage, e);
         }
     }
 
