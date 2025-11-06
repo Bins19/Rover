@@ -1,6 +1,8 @@
 package com.rovers.service;
 
+import com.rovers.domain.Direction;
 import com.rovers.domain.Plateau;
+import com.rovers.domain.Position;
 import com.rovers.domain.Rover;
 
 public class InputParser {
@@ -25,7 +27,23 @@ public class InputParser {
     }
 
     public Rover parseRover(String line) {
-        return null;
+        if (line == null || line.isBlank()) {
+            throw new IllegalArgumentException("Invalid input. The input for a rover should be: {x} {y} {direction}");
+        }
+
+        String[] parts = line.trim().split("\\s+");
+        if (parts.length != 3) {
+            throw new IllegalArgumentException("Invalid input. The input for a rover should be: {x} {y} {direction}");
+        }
+
+        try {
+            int x = Integer.parseInt(parts[0]);
+            int y = Integer.parseInt(parts[1]);
+            Direction direction = Direction.getDirection(parts[2]);
+            return new Rover(new Position(x, y), direction);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Invalid input. The input for a rover should be: {x} {y} {direction}", e);
+        }
     }
 
 }
