@@ -2,9 +2,10 @@ package com.rovers;
 
 import com.rovers.domain.Rover;
 import com.rovers.service.InputParser;
-import com.rovers.service.OutputWriter;
+import com.rovers.service.writer.ConsoleOutputWriter;
 import com.rovers.service.PlateauExploration;
 import com.rovers.service.RoverController;
+import com.rovers.service.writer.OutputWriter;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -24,14 +25,13 @@ public class NasaRovers {
             InputParser inputParser = new InputParser();
             RoverController roverController = new RoverController();
             PlateauExploration plateauExploration = new PlateauExploration(inputParser, roverController);
-            OutputWriter outputWriter = new OutputWriter();
+            OutputWriter outputWriter = new ConsoleOutputWriter();
 
             List<String> lines = Files.readAllLines(inputFile);
 
             List<Rover> rovers = plateauExploration.explorePlateau(lines);
 
-            List<String> outputLines = outputWriter.generateOutput(rovers);
-            outputLines.forEach(System.out::println);
+            outputWriter.generateOutput(rovers);
         } catch (IOException e) {
             System.err.println("Error reading input file : " + e.getMessage());
         } catch(Exception e) {

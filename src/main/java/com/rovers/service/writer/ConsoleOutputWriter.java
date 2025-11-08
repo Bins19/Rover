@@ -1,22 +1,22 @@
-package com.rovers.service;
+package com.rovers.service.writer;
 
 import com.rovers.domain.Rover;
 
-import java.util.Collections;
 import java.util.List;
 
-public class OutputWriter {
+public class ConsoleOutputWriter implements OutputWriter {
 
-    public List<String> generateOutput(List<Rover> rovers) {
+    @Override
+    public void generateOutput(List<Rover> rovers) {
         if(rovers == null || rovers.isEmpty()) {
-            return Collections.emptyList();
+            return;
         }
-        return rovers.stream()
+        rovers.stream()
                 .map(rover ->
                     rover.getPosition().x() + " " +
                     rover.getPosition().y() + " " +
                     rover.getDirection())
-                .toList();
+                .forEach(System.out::println);
     }
 
 }
