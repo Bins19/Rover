@@ -20,7 +20,7 @@ Build the project:
 
 ```
 mvn clean package
-java -jar target/rovers.jar input.txt
+java -jar target/rover.jar src/main/resources/input.txt
 ```
 
 ---
