@@ -4,6 +4,7 @@ import com.rovers.domain.Direction;
 import com.rovers.domain.Position;
 import com.rovers.domain.Rover;
 import com.rovers.service.navigation.BasicRoverNavigation;
+import com.rovers.service.parsing.BasicInputParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +21,7 @@ class PlateauExplorationTest {
 
     @BeforeEach
     void setUp() {
-        plateauExploration = new PlateauExploration(new InputParser(), new BasicRoverNavigation());
+        plateauExploration = new PlateauExploration(new BasicInputParser(), new BasicRoverNavigation());
     }
 
     @Test

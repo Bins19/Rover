@@ -3,6 +3,7 @@ package com.rovers.service;
 import com.rovers.domain.Plateau;
 import com.rovers.domain.Rover;
 import com.rovers.service.navigation.RoverNavigation;
+import com.rovers.service.parsing.InputParser;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,8 +1,9 @@
 package com.rovers;
 
 import com.rovers.domain.Rover;
-import com.rovers.service.InputParser;
+import com.rovers.service.parsing.BasicInputParser;
 import com.rovers.service.navigation.RoverNavigation;
+import com.rovers.service.parsing.InputParser;
 import com.rovers.service.writer.ConsoleOutputWriter;
 import com.rovers.service.PlateauExploration;
 import com.rovers.service.navigation.BasicRoverNavigation;
@@ -23,7 +24,7 @@ public class NasaRovers {
         Path inputFile = Path.of(args[0]);
 
         try {
-            InputParser inputParser = new InputParser();
+            InputParser inputParser = new BasicInputParser();
             RoverNavigation roverNavigation = new BasicRoverNavigation();
             PlateauExploration plateauExploration = new PlateauExploration(inputParser, roverNavigation);
             OutputWriter outputWriter = new ConsoleOutputWriter();
