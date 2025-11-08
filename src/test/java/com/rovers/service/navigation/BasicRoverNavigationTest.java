@@ -1,14 +1,22 @@
-package com.rovers.service;
+package com.rovers.service.navigation;
 
 import com.rovers.domain.Direction;
 import com.rovers.domain.Plateau;
 import com.rovers.domain.Position;
 import com.rovers.domain.Rover;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class RoverControllerTest {
+class BasicRoverNavigationTest {
+
+    private BasicRoverNavigation basicRoverNavigation;
+
+    @BeforeEach
+    void setUp() {
+        basicRoverNavigation = new BasicRoverNavigation();
+    }
 
     @Test
     void executeInstructions_shouldThrowException_whenInvalidInstruction() {
@@ -16,7 +24,7 @@ class RoverControllerTest {
         Rover rover = new Rover(new Position(1, 1), Direction.NORTH);
 
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-                () -> new RoverController().executeInstructions(rover, "D", plateau));
+                () -> basicRoverNavigation.executeInstructions(rover, "D", plateau));
 
         assertEquals("Invalid command: D", exception.getMessage());
     }
@@ -26,7 +34,7 @@ class RoverControllerTest {
         Plateau plateau = new Plateau(5, 5);
         Rover rover = new Rover(new Position(1, 1), Direction.NORTH);
 
-        new RoverController().executeInstructions(rover, "M", plateau);
+        basicRoverNavigation.executeInstructions(rover, "M", plateau);
 
         assertEquals(new Position(1, 2), rover.getPosition());
     }
@@ -36,7 +44,7 @@ class RoverControllerTest {
         Plateau plateau = new Plateau(5, 5);
         Rover rover = new Rover(new Position(1, 1), Direction.NORTH);
 
-        new RoverController().executeInstructions(rover, "L", plateau);
+        basicRoverNavigation.executeInstructions(rover, "L", plateau);
 
         assertEquals(new Position(1, 1), rover.getPosition());
         assertEquals(Direction.WEST, rover.getDirection());
@@ -47,7 +55,7 @@ class RoverControllerTest {
         Plateau plateau = new Plateau(5, 5);
         Rover rover = new Rover(new Position(1, 1), Direction.NORTH);
 
-        new RoverController().executeInstructions(rover, "LMLM", plateau);
+        basicRoverNavigation.executeInstructions(rover, "LMLM", plateau);
 
         assertEquals(new Position(0, 0), rover.getPosition());
         assertEquals(Direction.SOUTH, rover.getDirection());

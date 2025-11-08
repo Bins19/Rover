@@ -2,6 +2,7 @@ package com.rovers.service;
 
 import com.rovers.domain.Plateau;
 import com.rovers.domain.Rover;
+import com.rovers.service.navigation.RoverNavigation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,11 +14,11 @@ public class PlateauExploration {
     public static final String INVALID_INPUT = "Invalid input format";
 
     private final InputParser inputParser;
-    private final RoverController roverController;
+    private final RoverNavigation roverNavigation;
 
-    public PlateauExploration(InputParser inputParser, RoverController roverController) {
+    public PlateauExploration(InputParser inputParser, RoverNavigation roverNavigation) {
         this.inputParser = inputParser;
-        this.roverController = roverController;
+        this.roverNavigation = roverNavigation;
     }
 
     public List<Rover> explorePlateau(List<String> lines) {
@@ -34,7 +35,7 @@ public class PlateauExploration {
         for(int i=1; i<lines.size(); i+=2) {
             Rover rover = inputParser.parseRover(lines.get(i), i + 1);
             String instructions = lines.get(i + 1);
-            roverController.executeInstructions(rover, instructions, plateau);
+            roverNavigation.executeInstructions(rover, instructions, plateau);
             rovers.add(rover);
         }
 

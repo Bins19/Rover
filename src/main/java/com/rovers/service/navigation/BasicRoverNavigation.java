@@ -1,14 +1,15 @@
-package com.rovers.service;
+package com.rovers.service.navigation;
 
 import com.rovers.domain.Plateau;
 import com.rovers.domain.Rover;
 
-public class RoverController {
+public class BasicRoverNavigation implements RoverNavigation {
 
     private static final char LEFT = 'L';
     private static final char RIGHT = 'R';
     private static final char FORWARD = 'M';
 
+    @Override
     public void executeInstructions(Rover rover, String instructions, Plateau plateau) {
         for (char command : instructions.toCharArray()) {
             switch (command) {
